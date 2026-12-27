@@ -1,4 +1,5 @@
 'use client'
+
 import { supabase } from '@/lib/supabase'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -23,30 +24,46 @@ export default function Login() {
   }
 
   async function signUp() {
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+    })
 
-  console.log('SIGNUP CLICK')
-
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-  })
-
-  console.log(data)
-  console.log(error)
-
-  if (error) {
-    alert(error.message)
-  } else {
-    alert('Cuenta creada ✔ ahora puedes hacer login')
+    if (error) {
+      alert(error.message)
+    } else {
+      alert('Solicitud de registro enviada.')
+    }
   }
-}
+
+  async function recuperarPassword() {
+    if (!email) {
+      alert('Primero escribe tu correo electrónico.')
+      return
+    }
+
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: `${window.location.origin}/reset-password`,
+      }
+    )
+
+    if (error) {
+      alert(error.message)
+    } else {
+      alert('Te hemos enviado un correo para cambiar tu contraseña.')
+    }
+  }
 
   return (
     <div style={{ padding: 40 }}>
       <h1>Mi App Privada</h1>
 
       <input
+        type="email"
         placeholder="Email"
+        value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
 
@@ -55,6 +72,7 @@ export default function Login() {
       <input
         type="password"
         placeholder="Contraseña"
+        value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
 
@@ -66,6 +84,12 @@ export default function Login() {
 
       <button onClick={signUp} style={{ marginLeft: 10 }}>
         Crear cuenta
+      </button>
+
+      <br /><br />
+
+      <button onClick={recuperarPassword}>
+        ¿Has olvidado tu contraseña?
       </button>
     </div>
   )
