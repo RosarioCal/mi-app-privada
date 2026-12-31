@@ -5,4 +5,6 @@ export const coloresSedes = {
   "Robledo": "bg-violet-500",
   "Colegio Alborada": "bg-lime-400",
   "Fuentealta": "bg-pink-400",
+  "Parroquia Purificación": "bg-sky-300",
+  "Colegio San Juan Evangelista": "bg-emerald-400",
 }
